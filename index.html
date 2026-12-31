@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAMURAI self-assessment</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>SAMURAI self-assessment</h1>
+<p>Six questions about one AI session place it on the seven levels of the SAMURAI framework and suggest one step toward the level the framework treats as the goal, Utilization.</p>
+<p class="note"><strong>Private by design.</strong> No account, no tracking, and nothing leaves your browser. This tool never reads your conversations or your writing. It is a self-reflection, not an AI detector: it cannot tell whether any text was written by AI.</p>
+<div class="tool">
+    <h3>Think of one recent session where you used AI for a piece of work</h3>
+    <div class="zones" aria-hidden="true">
+      <div class="zone z1">Enhancement<small>Levels 1 to 2</small></div>
+      <div class="zone z2">Transformation<small>Levels 3 to 5</small></div>
+      <div class="zone z3">Risk<small>Levels 6 to 7</small></div>
+    </div>
+    <form id="sam-form" novalidate>
+      <fieldset><legend>1. What did you mainly ask the AI to do?</legend><div class="opts">
+        <label><input type="radio" name="task" id="task-spell" value="spell">Fix spelling or grammar</label>
+        <label><input type="radio" name="task" id="task-words" value="words">Suggest words</label>
+        <label><input type="radio" name="task" id="task-critique" value="critique">Critique my draft</label>
+        <label><input type="radio" name="task" id="task-test" value="test">Test my understanding</label>
+        <label><input type="radio" name="task" id="task-create" value="create">Build something new with me directing</label>
+        <label><input type="radio" name="task" id="task-produce" value="produce">Produce the work for me</label></div></fieldset>
+      <fieldset><legend>2. Who wrote the first draft?</legend><div class="opts">
+        <label><input type="radio" name="draft" id="draft-me" value="me">I did</label>
+        <label><input type="radio" name="draft" id="draft-both" value="both">We alternated</label>
+        <label><input type="radio" name="draft" id="draft-ai" value="ai">The AI did</label></div></fieldset>
+      <fieldset><legend>3. What did you do with the AI's output?</legend><div class="opts">
+        <label><input type="radio" name="output" id="output-rethink" value="rethink">Used it to rethink my own work</label>
+        <label><input type="radio" name="output" id="output-some" value="some">Accepted some, rejected some</label>
+        <label><input type="radio" name="output" id="output-asis" value="asis">Accepted it as it was</label></div></fieldset>
+      <fieldset><legend>4. Did you check the output for errors?</legend><div class="opts">
+        <label><input type="radio" name="check" id="check-corrected" value="corrected">Yes, and I corrected some</label>
+        <label><input type="radio" name="check" id="check-clean" value="clean">Yes, and found none</label>
+        <label><input type="radio" name="check" id="check-skimmed" value="skimmed">I skimmed it</label>
+        <label><input type="radio" name="check" id="check-no" value="no">No</label></div></fieldset>
+      <fieldset><legend>5. Could you explain the finished work without the AI open?</legend><div class="opts">
+        <label><input type="radio" name="explain" id="explain-yes" value="yes">Yes</label>
+        <label><input type="radio" name="explain" id="explain-partly" value="partly">Partly</label>
+        <label><input type="radio" name="explain" id="explain-no" value="no">Not really</label></div></fieldset>
+      <fieldset><legend>6. Whose ideas are in the final version?</legend><div class="opts">
+        <label><input type="radio" name="ideas" id="ideas-mine" value="mine">Mostly mine</label>
+        <label><input type="radio" name="ideas" id="ideas-shared" value="shared">Shared</label>
+        <label><input type="radio" name="ideas" id="ideas-ai" value="ai">Mostly the AI's</label></div></fieldset>
+      <button class="btn" type="submit" id="sam-go">See my level</button><button class="btn ghost" type="button" id="sam-reset">Start again</button>
+      <p id="sam-msg" role="status"></p>
+    </form>
+    <div id="sam-result" hidden aria-live="polite">
+      <p class="lvl" id="sam-level"></p>
+      <span class="pill" id="sam-zone"></span>
+      <p id="sam-desc"></p>
+      <p><strong>One step toward Utilization:</strong> <span id="sam-step"></span></p>
+      <p class="fine" id="sam-whyhead"><strong>Why this level</strong></p>
+      <ul class="fine" id="sam-why"></ul>
+      <p class="fine">This is a self-reflection based only on your answers. It is not an AI detector and cannot tell whether any text was written by AI. The levels come from a published framework (Curfman, 2026) and have not yet been validated in classroom studies. The questions and the scoring rule are a first draft.</p>
+    </div>
+  </div>
+<p class="fine">Framework source: <a href="https://doi.org/10.1109/WiDSPSU69342.2026.00028">Curfman (2026), Bridging the Performance-Learning Gap: The SAMURAI Framework for Assessing Learner Autonomy in GenAI-Mediated Writing</a>. Code and browser extension: <a href="https://github.com/erinjcurfman/samurai">github.com/erinjcurfman/samurai</a>.</p>
+</main>
+<script src="samurai.js"></script>
+</body>
+</html>
